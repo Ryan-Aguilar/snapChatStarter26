@@ -24,6 +24,27 @@ export default function ProfileScreen() {
   const [astrology, setAstrology] = useState("Pisces");
   //const userSign = findAstrologySign();
   const [tags,setTags] = useState([]);
+  const [people,setPeople] = useState([]);
+
+  // const mainUser = {tags: ["Movies", "Hiking", "Gaming"]}
+  // const newFriend = {tags: ["Soccer", "Coffee", "Gaming"]}
+  
+
+  // function haveCommonTags(){
+
+  //   /*
+  //     as we traverse through one persons tags(minimum 1), then we see if the newfriend contains that tag in their array.
+
+  //     if they do have something in common, then highlight it to show they share a tag. else keep looking through the array.
+
+
+  //   */
+
+  //     for(let i = 0; i < mainUser.tags.length; i++)
+  //     {
+  //       if (newFriend.)
+  //     }
+  // }
 
   useEffect(() => {
 
@@ -43,6 +64,24 @@ export default function ProfileScreen() {
         console.error('Unexpected error:', error.message);
       }
     };
+
+    const getPeople = async () => {
+      try {
+        const { data: returnedData, error } =  await supabase.from('Users').select('*');
+
+        if (error) {
+          console.error('Error fetching tags:', error.message);
+          return;
+        }
+
+        console.log('Tags returned:', returnedData);
+        setPeople(returnedData);
+
+      } catch (error) {
+        console.error('Unexpected error:', error.message);
+      }
+    };
+
 
     getTags();
   }, []);
