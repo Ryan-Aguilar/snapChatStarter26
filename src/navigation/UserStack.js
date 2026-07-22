@@ -8,7 +8,7 @@ import DiscoverCard from "../components/DiscoverCard";
 import SearchScreen from "../screens/SearchScreen";
 import SettingsScreen from "../screens/SettingsScreen";
 import FriendStory from "../screens/FriendStory";
-import AstrologyScreen from "../screens/AstrologyScreen";
+//import AstrologyScreen from "../screens/AstrologyScreen";
 import MemoryScreen from "../screens/MemoryScreen";
 import EventScreen from "../screens/EventScreen"; //New component by Sona and Christian
 
@@ -54,11 +54,11 @@ export default function App() {
           component={MemoryScreen}
           options={{ headerShown: true }}
         />
-        <Stack.Screen
+        {/* <Stack.Screen
           name="Astrology"
           component={AstrologyScreen}
           options={{ headerShown: true }}
-        />
+        /> */}
         <Stack.Screen
           name="Settings"
           component={SettingsScreen}
