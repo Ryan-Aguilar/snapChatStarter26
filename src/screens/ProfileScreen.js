@@ -26,26 +26,6 @@ export default function ProfileScreen() {
   const [tags,setTags] = useState([]);
   const [people,setPeople] = useState([]);
 
-  // const mainUser = {tags: ["Movies", "Hiking", "Gaming"]}
-  // const newFriend = {tags: ["Soccer", "Coffee", "Gaming"]}
-  
-
-  // function haveCommonTags(){
-
-  //   /*
-  //     as we traverse through one persons tags(minimum 1), then we see if the newfriend contains that tag in their array.
-
-  //     if they do have something in common, then highlight it to show they share a tag. else keep looking through the array.
-
-
-  //   */
-
-  //     for(let i = 0; i < mainUser.tags.length; i++)
-  //     {
-  //       if (newFriend.)
-  //     }
-  // }
-
   useEffect(() => {
 
     const getTags = async () => {
@@ -82,8 +62,23 @@ export default function ProfileScreen() {
       }
     };
 
-
     getTags();
+    getPeople();
+
+    let finalizedPeople = people.map((person) => {
+      let refactoredPeopleArray = {...person, interests: []}
+      return refactoredPeopleArray;
+    })
+
+    for (let i =0; i < finalizedPeople.length; i++)
+    {
+      for(let j = 0; j < 3; j++)
+      {
+        let ranIndex = Math.random() * finalizedPeople.length;
+        finalizedPeople[i].push(tags[ranIndex]);
+      }
+    }
+
   }, []);
 
 
