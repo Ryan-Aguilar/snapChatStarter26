@@ -24,6 +24,7 @@ export default function ProfileScreen() {
   const [astrology, setAstrology] = useState("Pisces");
   //const userSign = findAstrologySign();
   const [tags,setTags] = useState([]);
+  const [people,setPeople] = useState([]);
 
   useEffect(() => {
 
@@ -44,7 +45,40 @@ export default function ProfileScreen() {
       }
     };
 
+    const getPeople = async () => {
+      try {
+        const { data: returnedData, error } =  await supabase.from('Users').select('*');
+
+        if (error) {
+          console.error('Error fetching tags:', error.message);
+          return;
+        }
+
+        console.log('Tags returned:', returnedData);
+        setPeople(returnedData);
+
+      } catch (error) {
+        console.error('Unexpected error:', error.message);
+      }
+    };
+
     getTags();
+    getPeople();
+
+    let finalizedPeople = people.map((person) => {
+      let refactoredPeopleArray = {...person, interests: []}
+      return refactoredPeopleArray;
+    })
+
+    for (let i =0; i < finalizedPeople.length; i++)
+    {
+      for(let j = 0; j < 3; j++)
+      {
+        let ranIndex = Math.random() * finalizedPeople.length;
+        finalizedPeople[i].push(tags[ranIndex]);
+      }
+    }
+
   }, []);
 
 
