@@ -1,9 +1,11 @@
 import { Image, Text, View, Button, StyleSheet, Pressable } from "react-native";
 import { supabase } from "../../utils/hooks/supabase";
 import { useEffect, useState } from "react";
-import { useNavigation } from "@react-navigation/native";
 // import { findAstrologySign } from "../../utils/hooks/supabase";
 import { useAuthentication } from "../../utils/hooks/useAuthentication";
+import { useNavigation } from "@react-navigation/native";
+import userInterests from "./interests.json";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const handleSignOut = async () => {
   try {
@@ -21,13 +23,12 @@ const handleSignOut = async () => {
 export default function ProfileScreen() {
   const navigation = useNavigation();
   const { user } = useAuthentication();
-  const [astrology, setAstrology] = useState("Pisces");
-  const userSign = findAstrologySign();
+  const [astrology, setAstrology] = useState("Cancer");
+  // const userSign = findAstrologySign();
 
-  (useEffect(() => {
-    setAstrology(userSign.sign);
-  }),
-    []);
+  // useEffect(() => {
+  //   setAstrology(userSign.sign);
+  // }, []);
 
   return (
     <View style={{ alignItems: "center" }}>
@@ -48,6 +49,13 @@ export default function ProfileScreen() {
             user.user_metadata.email.indexOf("@"), // gets part before @ of email address, should use profile username instead
           )}
       </Text>
+
+      {/* add button for interests  */}
+      <Button onPress={() => {}} title="Interests" color="#b8b2ae" />
+      {/* add a dropdown */}
+
+      <SafeAreaView style={styles.container}></SafeAreaView>
+
       <Button
         onPress={() => {
           navigation.navigate("Astrology");
