@@ -31,18 +31,18 @@ export default function AstrologyScreen() {
   const userSign = findAstrologySign();
   const [imageUrl, setImageUrl] = useState("");
 
-  (useEffect(() => {
-    setAstrology(userSign.sign);
-    setImageUrl(zodiacImages[userSign.sign]);
-  }),
-    []);
+  // (useEffect(() => {
+  //   setAstrology(userSign.sign);
+  //   setImageUrl(zodiacImages[userSign.sign]);
+  // }),
+  //   []);
 
-  (useEffect(() => {
-    if (astrology === null) return;
-    getHoroscope();
-    getSignDescription();
-  }),
-    [astrology]);
+  // (useEffect(() => {
+  //   if (astrology === null) return;
+  //   getHoroscope();
+  //   getSignDescription();
+  // }),
+  //   [astrology]);
 
   async function getHoroscope() {
     fetch(
