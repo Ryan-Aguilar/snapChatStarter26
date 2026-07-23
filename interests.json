@@ -1,0 +1,34 @@
+[
+  {
+    "id": 0,
+    "text": "Movies"
+  },
+  {
+    "id": 1,
+    "text": "Sports"
+  },
+  {
+    "id": 2,
+    "text": "Drawing"
+  },
+  {
+    "id": 3,
+    "text": "Games"
+  },
+  {
+    "id": 4,
+    "text": "Memes"
+  },
+  {
+    "id": 5,
+    "text": "History"
+  },
+  {
+    "id": 6,
+    "text": "Music"
+  },
+  {
+    "id": 7,
+    "text": "Thrifting"
+  }
+]
